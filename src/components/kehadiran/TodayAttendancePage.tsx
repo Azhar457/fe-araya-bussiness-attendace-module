@@ -203,7 +203,7 @@ export function TodayAttendancePage({ employeeName, employeeId }: { employeeName
             <Badge tone="danger">Hari ini bukan hari kerja</Badge>
           )}
         </div>
-        <div className="flex items-center gap-4 rounded-lg bg-surface-2 p-4">
+        {/* <div className="flex items-center gap-4 rounded-lg bg-surface-2 p-4">
           <div className="flex flex-col items-end">
             <span className="text-caption text-muted uppercase tracking-wide">Waktu Server (WIB)</span>
             <span className="text-display font-head tabular-nums text-primary">{clock}</span>
@@ -212,7 +212,7 @@ export function TodayAttendancePage({ employeeName, employeeId }: { employeeName
           <div className="flex size-control items-center justify-center rounded-lg bg-primary-soft text-primary">
             <Clock aria-hidden size={22} />
           </div>
-        </div>
+        </div> */}
       </Card>
 
       {/* Grid utama: terminal presensi (kiri) + ringkasan & rekapitulasi (kanan). */}
