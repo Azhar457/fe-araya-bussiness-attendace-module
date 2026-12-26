@@ -89,6 +89,12 @@ export type M13MeResponse = {
   role: Role;
   jabatan?: string | null;
   divisi?: string | null;
+  /** ISO tanggal akun dibuat; dipakai batas bawah kalender kehadiran. */
+  createdAt?: string | null;
+  created_at?: string | null;
+  /** ISO tanggal dinonaktifkan; batas atas kalender bila akun nonaktif. */
+  deactivatedAt?: string | null;
+  deactivated_at?: string | null;
 };
 export function getM13Me(): Promise<M13MeResponse> {
   return request<M13MeResponse>("/api/auth/me");

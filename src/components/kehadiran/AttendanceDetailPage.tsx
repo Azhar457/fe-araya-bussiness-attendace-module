@@ -17,8 +17,6 @@ import { deleteLeave, getAttendanceMonth, listLeaves } from "@/lib/api/kehadiran
 import { currentMonth, formatDate, formatDateLong, formatMonthLabel, formatTime, lastMonths, wibNow } from "@/lib/format";
 import type { LiveLeaveList, M13AttendanceItem } from "@/lib/types";
 
-const BULAN_LIST = lastMonths();
-
 const JENIS_LABEL: Record<string, string> = {
   izin: "Izin",
   sakit: "Sakit",
@@ -41,9 +39,30 @@ function isLateRow(item: M13AttendanceItem): boolean {
  * Pilih bulan → daftar presensi per tanggal (GET /api/attendance?month=).
  * Klik satu baris → detail per tanggal: jam masuk, jam pulang, status,
  * keterlambatan. Juga berfungsi untuk hari yang sudah lewat (riwayat).
+ *
+ * Batas bulan relatif siklus hidup akun: dari bulan dibuat (`createdAt`) sampai
+ * bulan dinonaktifkan (`deactivatedAt`) atau bulan berjalan bila masih aktif.
  */
-export function AttendanceDetailPage({ employeeName }: { employeeName: string }) {
-  const [month, setMonth] = useState(currentMonth());
+export function AttendanceDetailPage({
+  employeeName,
+  createdAt,
+  deactivatedAt,
+}: {
+  employeeName: string;
+  /** ISO tanggal akun dibuat; batas bawah pilihan bulan. */
+  createdAt?: string | null;
+  /** ISO tanggal dinonaktifkan; batas atas (default: bulan berjalan). */
+  deactivatedAt?: string | null;
+}) {
+  const monthList = useMemo(() => {
+    const from = createdAt?.slice(0, 7);
+    const to = deactivatedAt?.slice(0, 7);
+    return lastMonths(from, to);
+  }, [createdAt, deactivatedAt]);
+  const [month, setMonth] = useState(() => {
+    const now = currentMonth();
+    return monthList.includes(now) ? now : monthList[0];
+  });
   const [items, setItems] = useState<M13AttendanceItem[]>([]);
   const [selected, setSelected] = useState<M13AttendanceItem | null>(null);
   const [loading, setLoading] = useState(true);
@@ -225,7 +244,7 @@ export function AttendanceDetailPage({ employeeName }: { employeeName: string })
             onChange={(e) => setMonth(e.target.value)}
             className="w-full sm:w-[192px]"
           >
-            {BULAN_LIST.map((m) => (
+            {monthList.map((m) => (
               <option key={m} value={m}>
                 {formatMonthLabel(m)}
               </option>

@@ -147,7 +147,7 @@ export function TodayAttendancePage({ employeeName, employeeId }: { employeeName
 
   // Status pill banner.
   let pillText = "Belum presensi";
-  let pillTone: "pending" | "success" = "pending";
+  let pillTone: "success" | "neutral" = "neutral";
   if (isCheckedOut) {
     // Jam keluar sudah tampil di tabel detail; pill cukup menyatakan status akhir.
     pillText = "Selesai";
@@ -224,7 +224,7 @@ export function TodayAttendancePage({ employeeName, employeeId }: { employeeName
               <p className="text-caption text-muted uppercase tracking-wide">Terminal Presensi Mandiri</p>
               <h2 className="mt-1 text-h3 text-text">Presensi Harian Anda</h2>
             </div>
-            <Badge tone={isCheckedOut ? "neutral" : isCheckedIn ? "success" : "pending"}>
+            <Badge tone={isCheckedOut ? "neutral" : isCheckedIn ? "success" : "neutral"}>
               {isCheckedOut ? "Selesai" : isCheckedIn ? "Sudah Masuk" : "Belum Presensi"}
             </Badge>
           </div>

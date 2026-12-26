@@ -26,6 +26,8 @@ export async function getSession(): Promise<
       nik: string;
       name: string;
       role: Role;
+      createdAt: string | null;
+      deactivatedAt: string | null;
     }
   | null
 > {
@@ -46,6 +48,8 @@ export async function getSession(): Promise<
       nik: me.nik ?? "",
       name: me.nama,
       role: me.role,
+      createdAt: me.createdAt ?? me.created_at ?? null,
+      deactivatedAt: me.deactivatedAt ?? me.deactivated_at ?? null,
     };
   } catch {
     return null;

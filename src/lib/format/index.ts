@@ -102,13 +102,25 @@ export function currentMonth(): string {
   const get = (t: Intl.DateTimeFormatPartTypes) => p.find((x) => x.type === t)?.value ?? "";
   return `${get("year")}-${get("month")}`;
 }
-/** 12 bulan terakhir sebagai "YYYY-MM" (aritmatis, tanpa overflow Date.setMonth). */
-export function lastMonths(): string[] {
-  const now = new Date();
-  const total = now.getUTCFullYear() * 12 + now.getUTCMonth();
-  return Array.from({ length: 12 }, (_, i) => {
-    const t = total - i;
-    return `${Math.floor(t / 12)}-${String(t % 12 + 1).padStart(2, "0")}`;
+function monthToTotal(month: string): number {
+  const [y, m] = month.split("-").map(Number);
+  return y * 12 + (m - 1);
+}
+
+/**
+ * Daftar bulan "YYYY-MM" (desc) dari `from` s/d `to` (inklusif).
+ * Default: 12 bulan ke belakang s/d bulan berjalan (sampai saat ini).
+ * Relatif ke siklus hidup user: beri `from` = bulan akun dibuat, `to` = bulan dinonaktifkan (atau bulan berjalan bila aktif).
+ */
+export function lastMonths(from?: string, to?: string): string[] {
+  const toMonth = to ?? currentMonth();
+  const toTotal = monthToTotal(toMonth);
+  const fromTotal = from ? monthToTotal(from) : toTotal - 11;
+  const start = Math.min(fromTotal, toTotal);
+  const end = Math.max(fromTotal, toTotal);
+  return Array.from({ length: end - start + 1 }, (_, i) => {
+    const t = end - i;
+    return `${Math.floor(t / 12)}-${String((t % 12) + 1).padStart(2, "0")}`;
   });
 }
 
